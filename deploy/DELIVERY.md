@@ -117,7 +117,7 @@ an intent, including sibling invoice attempts. Exact provider redelivery remains
    encrypted administrator credentials. Never initialize over existing data.
 4. Run the selected image's migration, role-provisioning, schema/compatibility and purpose-role
    verification operations as prescribed by the chosen deployment workflow. Do not edit an
-   applied migration or rewrite its recorded checksum. The current schema contains 172
+   applied migration or rewrite its recorded checksum. The current schema contains 173
    migrations; an update must use the target image's actual schema contract.
 5. Start API, Telegram gateway, worker and scheduler, all on the reviewed images. Require
    readiness, actual image identity and native reference/catalog/role verification. Keep

@@ -151,6 +151,7 @@ describe.skipIf(url === undefined)(
           '000170_m9_liked_by_customer_delivery.sql',
           '000171_m9_nakh_customer_presentation.sql',
           '000172_m9_stars_purchase_presentation.sql',
+          '000173_m9_private_invitation_capacity.sql',
         ]);
         const verified = await verifyMigrations(isolated.url, resolve('migrations/verify'));
         expect(verified).toContain('000104_m8_like_original_lives.sql');

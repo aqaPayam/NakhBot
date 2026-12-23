@@ -168,6 +168,11 @@ certify their origin or the reviewer's acceptance. Audience must match the
 protected source, staging environment and bot ID; at most ten original-life
 members may be named. A plain `apply` cannot open a cohort.
 
+The private launch invitation can fill the rest of a 50-account total,
+including the named members already admitted by the policy. Migration 000173
+raises the invitation capacity without rewriting earlier migration checksums.
+The cap applies to invitation claims even when users redeem concurrently.
+
 For opening, prepare the existing native review dossier, show the exact cohort
 and current blockers to the reviewer, and obtain explicit approval. The
 `apply-reviewed` request has exactly `operation`, `input` and an absolute

@@ -132,7 +132,15 @@ describe.skipIf(url === undefined)('native bounded private trial invitations', (
       })
     ).version;
     const value = { token: token(), id: randomUUID(), policyId, expiresAt };
-    await store.create({ requestId: value.id, policyId, token: value.token, capacity, expiresAt });
+    if (capacity > 0) {
+      await store.create({
+        requestId: value.id,
+        policyId,
+        token: value.token,
+        capacity,
+        expiresAt,
+      });
+    }
     return value;
   }
   const claims = async (id: string): Promise<number> =>
@@ -393,23 +401,31 @@ describe.skipIf(url === undefined)('native bounded private trial invitations', (
       );
     }
   });
-  it('keeps the total cohort at ten and rejects expiry beyond its parent policy', async () => {
-    const value = await invitation();
+  it('caps concurrent admissions at 50 including the named owner', async () => {
+    const value = await invitation(0);
     const input = {
       requestId: randomUUID(),
       policyId: value.policyId,
       token: token(),
-      capacity: 10,
+      capacity: 50,
       expiresAt: value.expiresAt,
     };
     await expect(store.create(input)).rejects.toThrow();
     await expect(
       store.create({
         ...input,
-        capacity: 2,
+        capacity: 49,
         expiresAt: new Date(Date.parse(value.expiresAt) + 1).toISOString(),
       }),
     ).rejects.toThrow();
+    await store.create({ ...input, capacity: 49 });
+    const users = await Promise.all(Array.from({ length: 51 }, () => createReportUser(database)));
+    const results = await Promise.all(
+      users.map((userId) => store.redeem(input.token, { userId, productEpoch: 0 })),
+    );
+    expect(await admission.allows(owner)).toBe(true);
+    expect(results.filter(Boolean)).toHaveLength(49);
+    expect(await claims(input.requestId)).toBe(49);
   });
   it('revokes claims on policy replacement and fails closed during a concurrent stop', async () => {
     const value = await invitation(),

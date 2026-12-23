@@ -428,7 +428,7 @@ describe.skipIf(databaseUrl === undefined)('PostgreSQL migration bootstrap and M
         await target.query('COMMIT');
       }
       expect((await runMigrations(targetUrl.toString(), directory)).applied).toHaveLength(
-        172 - baseline,
+        173 - baseline,
       );
       await verifyMigrations(targetUrl.toString(), join(directory, 'verify'));
       if (previewEvent !== undefined) {
@@ -885,6 +885,7 @@ describe.skipIf(databaseUrl === undefined)('PostgreSQL migration bootstrap and M
         '000170_m9_liked_by_customer_delivery.sql',
         '000171_m9_nakh_customer_presentation.sql',
         '000172_m9_stars_purchase_presentation.sql',
+        '000173_m9_private_invitation_capacity.sql',
       ]);
       expect(upgrade.existing).toHaveLength(9);
       const verified = await verifyMigrations(targetUrl.toString(), join(directory, 'verify'));
@@ -999,7 +1000,7 @@ describe.skipIf(databaseUrl === undefined)('PostgreSQL migration bootstrap and M
       expect(verified).toContain('000166_m9_profile_settings_menus.sql');
       const replay = await runMigrations(targetUrl.toString(), directory);
       expect(replay.applied).toEqual([]);
-      expect(replay.existing).toHaveLength(172);
+      expect(replay.existing).toHaveLength(173);
     } finally {
       try {
         if (created) await admin.query(`DROP DATABASE "${name}"`);
