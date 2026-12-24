@@ -5,6 +5,7 @@ import { captureLaunchAudience, type LaunchAudience } from './launch-cohort-stor
 
 const TOKEN = /^[A-Za-z0-9_-]{32}$/u;
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/iu;
+const MAX_PRIVATE_LAUNCH_ACCOUNTS = 50;
 
 export function trialCreditCandidates(audience: LaunchAudience): RawBuilder<{
   claimId: string;
@@ -32,7 +33,7 @@ export function trialCreditCandidates(audience: LaunchAudience): RawBuilder<{
 }
 
 /** The operator supplies a random shareable secret; only its hash is retained.
- * Native owner guards, current policy and total ten-seat limit remain authoritative. */
+ * Native owner guards, current policy and the total account limit remain authoritative. */
 export class PostgresTrialInvitationStore {
   private readonly audience: LaunchAudience;
   public constructor(
@@ -57,7 +58,7 @@ export class PostgresTrialInvitationStore {
       !TOKEN.test(input.token) ||
       !Number.isSafeInteger(input.capacity) ||
       input.capacity < 1 ||
-      input.capacity > 10 ||
+      input.capacity > MAX_PRIVATE_LAUNCH_ACCOUNTS ||
       !Number.isFinite(Date.parse(input.expiresAt)) ||
       new Date(input.expiresAt).toISOString() !== input.expiresAt
     )

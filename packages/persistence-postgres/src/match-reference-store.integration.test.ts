@@ -145,6 +145,7 @@ describe.skipIf(url === undefined)('M8 minimal original Match references', () =>
       '000170_m9_liked_by_customer_delivery.sql',
       '000171_m9_nakh_customer_presentation.sql',
       '000172_m9_stars_purchase_presentation.sql',
+      '000173_m9_private_invitation_capacity.sql',
     ]);
     expect(await verifyMigrations(isolated.url, resolve('migrations/verify'))).toContain(
       '000092_m8_match_references.sql',
